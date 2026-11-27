@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조수아 | 간호학과 포트폴리오</title>
+    <style>
+        /* =========================================
+           1. 색상 변수 및 기본 설정
+           주색: #B85042 / 보조색: #E7E8D1
+           ========================================= */
+        :root {
+            --primary-color: #B85042;
+            --primary-dark: #963d31;
+            --secondary-color: #E7E8D1;
+            --bg-light: #FAF9F5;
+            --text-dark: #2C2C2C;
+            --text-muted: #5A5A5A;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+            line-height: 1.65;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            word-break: keep-all;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================================
+           2. 상단 내비게이션
+           ========================================= */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 2px solid var(--secondary-color);
+            z-index: 100;
+            padding: 0.85rem 1rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .nav-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            list-style: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           3. 헤더 (이름, 한 줄 소개)
+           ========================================= */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 4.5rem 1.5rem;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background-color: rgba(231, 232, 209, 0.2);
+            color: var(--secondary-color);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.12rem;
+            color: var(--secondary-color);
+            max-width: 620px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           4. 공통 섹션 레이아웃
+           ========================================= */
+        section {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 1.8rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.6rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* =========================================
+           5. 소개 섹션 (About)
+           ========================================= */
+        .about-card {
+            background-color: var(--white);
+            border: 2px solid var(--secondary-color);
+            border-radius: 16px;
+            padding: 2.2rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            text-align: center;
+        }
+
+        .about-card p {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* =========================================
+           6. 프로젝트 갤러리 (Projects)
+           ========================================= */
+        .projects-wrapper {
+            background-color: var(--secondary-color);
+            padding: 4.5rem 0;
+        }
+
+        .projects-wrapper section {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.6rem;
+            align-items: start;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 230px;
+            background-color: #f4f3ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--secondary-color);
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.22rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .project-desc {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        /* 상세 내용 토글 버튼 및 아코디언 영역 */
+        .detail-toggle-btn {
+            margin-top: auto;
+            width: 100%;
+            padding: 0.65rem 1rem;
+            background-color: #FAF9F5;
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.88rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .detail-toggle-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .detail-panel {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
+        .detail-panel.open {
+            display: block;
+        }
+
+        .detail-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .detail-list li {
+            background-color: #FAF9F5;
+            padding: 0.55rem 0.75rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .detail-list li strong {
+            color: var(--primary-dark);
+        }
+
+        .memo-box {
+            margin-top: 0.8rem;
+            padding: 0.7rem;
+            background-color: #fff6f4;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--primary-dark);
+        }
+
+        /* =========================================
+           7. 스킬 섹션 (Skills)
+           ========================================= */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .skill-badge {
+            background-color: var(--white);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            padding: 0.6rem 1.25rem;
+            border-radius: 30px;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* =========================================
+           8. 연락처 및 푸터 (Contact)
+           ========================================= */
+        .contact-box {
+            background-color: var(--white);
+            border: 2px solid var(--secondary-color);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .contact-box p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 0.85rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .copy-notice {
+            margin-top: 0.8rem;
+            font-size: 0.88rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            min-height: 1.3rem;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            text-align: center;
+            padding: 1.8rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           9. 모바일 반응형 조정
+           ========================================= */
+        @media (max-width: 600px) {
+            header {
+                padding: 3.5rem 1rem;
+            }
+            header h1 {
+                font-size: 1.95rem;
+            }
+            .nav-links {
+                gap: 0.8rem;
+                font-size: 0.85rem;
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 메뉴 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">SUA PORTFOLIO</a>
+            <ul class="nav-links">
+                <li><a href="#about">소개</a></li>
+                <li><a href="#projects">프로젝트</a></li>
+                <li><a href="#skills">스킬</a></li>
+                <li><a href="#contact">연락처</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. 헤더 (이름, 한 줄 소개) -->
+    <header>
+        <div class="header-badge">혜전대학교 간호학과 · 디지털 포트폴리오</div>
+        <h1>조수아 (Cho Sua)</h1>
+        <p>사람의 오늘이 더 건강하고 행복하길 바라는 마음으로 성장하는 간호학과 예비 간호사입니다.</p>
+    </header>
+
+    <!-- 2. 소개 -->
+    <section id="about">
+        <h2 class="section-title">소개</h2>
+        <div class="about-card">
+            <p>
+                <strong>이름:</strong> 조수아 (Cho Sua) &nbsp;|&nbsp; <strong>소속:</strong> 혜전대학교 간호학과
+            </p>
+            <p>
+                생성형 AI와 디자인 도구를 활용해 <strong>임상실습 핵심 수칙 카드뉴스·리플릿</strong>, <strong>나의 버킷리스트 10가지 웹진</strong>, <strong>심폐소생술(CPR) 교육 영상</strong>을 직접 기획·제작하며 예비 간호사로서의 전공 역량과 디지털 콘텐츠 제작 능력을 함께 키웠습니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. 프로젝트 갤러리 -->
+    <div class="projects-wrapper" id="projects">
+        <section>
+            <h2 class="section-title">프로젝트 갤러리</h2>
+            <div class="project-grid">
+                
+                <!-- 프로젝트 1: 첫 임상실습 카드뉴스 & 3단 리플릿 -->
+                <article class="project-card">
+                    <div class="image-box">
+                        <img src="images/work1.png" alt="첫 임상실습, 선배가 알려주는 5가지 카드뉴스" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/E7E8D1/B85042?text=%EC%B2%AB+%EC%9E%84%EC%83%81%EC%8B%A4%EC%8A%B5+5%EA%B0%80%EC%A7%80+%EC%88%98%EC%B9%99';">
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">AI 카드뉴스 & 3단 리플릿</span>
+                        <h3>첫 임상실습, 선배가 알려주는 5가지</h3>
+                        <p class="project-desc">간호학과 첫 임상실습을 앞둔 후배들을 위해 병동에서 꼭 지켜야 할 핵심 안전·감염관리 수칙과 올바른 손 씻기 6단계를 시각화한 교육 자료입니다.</p>
+                        
+                        <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail1', this)">
+                            📋 핵심 수칙 내용 펼쳐보기
+                        </button>
+                        <div id="detail1" class="detail-panel">
+                            <ul class="detail-list">
+                                <li><strong>01. 철저한 손위생:</strong> 환자 접촉 전·후, 무균술 시행 전 올바른 손 씻기 6단계 준수</li>
+                                <li><strong>02. 모르는 것은 즉시 질문하기:</strong> 추측으로 행동하지 않고 지도 간호사·교수님께 확인</li>
+                                <li><strong>03. 관찰 내용 즉시 기록:</strong> 활력징후 및 환자 상태 변화를 메모하고 정확히 보고</li>
+                                <li><strong>04. 환자 개인정보 보호:</strong> EMR 화면, 차트, 환자 식별 정보의 외부 유출 및 촬영 엄금</li>
+                                <li><strong>05. 단정한 복장과 긍정적 태도:</strong> 안전을 위한 복장 규정 준수 및 배움에 적극적인 자세</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 2: 나의 버킷리스트 10가지 -->
+                <article class="project-card">
+                    <div class="image-box">
+                        <img src="images/work2.png" alt="나의 버킷리스트 10가지 웹진" 
+                             onerror="this.onerror=null; this.src='https://cdn.outsideonline.com/wp-content/uploads/2023/03/plitvice-lakes-national-park_h.jpg';">
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">AI 이미지 & 디지털 북</span>
+                        <h3>나의 버킷리스트 10가지</h3>
+                        <p class="project-desc">상상에 그치지 않고 직접 경험하며 성장하는 삶을 위해 4가지 테마(도전·일상·역량·기억)로 기획한 10가지 목표와 맞춤법 교정·출처 검증 결과물입니다.</p>
+                        
+                        <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail2', this)">
+                            ✨ 버킷리스트 10가지 전체 보기
+                        </button>
+                        <div id="detail2" class="detail-panel">
+                            <ul class="detail-list">
+                                <li><strong>01. 20개국 이상 여행하기:</strong> 다양한 문화와 풍경을 마주하며 시야 넓히기</li>
+                                <li><strong>02. 어려운 도전 성공하기:</strong> 한계에 부딪히더라도 포기하지 않고 완수하기</li>
+                                <li><strong>03. 매일 30분 운동:</strong> 건강한 체력과 활력 유지하기</li>
+                                <li><strong>04. 버킷리스트 노트:</strong> 의미 있는 기록과 다짐 남기기</li>
+                                <li><strong>05. 연 12권 독서:</strong> 매달 책 한 권씩 지식 쌓기</li>
+                                <li><strong>06. 레터링 케이크:</strong> 직접 만든 케이크 선물하기</li>
+                                <li><strong>07. 멋진 기념일:</strong> 소중한 사람과 추억 만들기</li>
+                                <li><strong>08. 새 기술 마스터:</strong> 새 언어나 기술 완벽히 익히기</li>
+                                <li><strong>09. 국내 숨은 여행지 5곳:</strong> 우리나라의 아름다운 명소 찾아가기</li>
+                                <li><strong>10. 오래 기억될 추억:</strong> 소중한 사람들과 따뜻한 순간 남기기</li>
+                            </ul>
+                            <div class="memo-box">
+                                <strong>📝 교정 및 검증 메모:</strong> 초안의 오탈자('레터링 케익크')를 표준어 맞춤법에 맞게 <strong>'레터링 케이크'</strong>로 교정하고, 모든 삽입 이미지의 원본 출처(URL) 검증을 완료했습니다.
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 프로젝트 3: 심폐소생술(CPR) 기본 시행 방법 영상 -->
+                <article class="project-card">
+                    <div class="image-box" style="background-color: #111;">
+                        <video controls playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: contain;">
+                            <source src="images/promo.mp4" type="video/mp4">
+                            브라우저가 동영상 재생을 지원하지 않습니다.
+                        </video>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">AI 영상 제작 · 응급간호 교육</span>
+                        <h3>심폐소생술(CPR) 기본 시행 방법</h3>
+                        <p class="project-desc">간호학과 학생이라면 꼭 숙지해야 할 심정지 환자 발견 시 대처부터 가슴압박 기준, 인공호흡, 자동심장충격기(AED) 사용 순서를 담은 교육 영상입니다.</p>
+                        
+                        <button type="button" class="detail-toggle-btn" onclick="toggleDetail('detail3', this)">
+                            ❤️ 영상 핵심 CPR 4단계 요약 보기
+                        </button>
+                        <div id="detail3" class="detail-panel">
+                            <ul class="detail-list">
+                                <li><strong>1단계 · 반응 확인 및 도움 요청:</strong> 현장 안전 확인 후 어깨를 두드려 반응 확인 → 무반응 시 즉시 도움 요청(병원 내 응급 호출 체계 가동)</li>
+                                <li><strong>2단계 · 호흡과 맥박 동시 확인:</strong> 의료인은 10초 이내에 정상 호흡과 맥박을 동시에 확인</li>
+                                <li><strong>3단계 · 가슴압박 및 인공호흡:</strong> 흉골 아래쪽 절반에 분당 100~120회 속도, 약 5cm 깊이로 압박(가슴압박 30회 : 인공호흡 2회 반복)</li>
+                                <li><strong>4단계 · AED(자동심장충격기) 사용:</strong> 전원 켜기 → 패드 부착 → 심장리듬 분석 및 제세동 충격 시 환자 접촉 금지</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- 4. 스킬 -->
+    <section id="skills">
+        <h2 class="section-title">스킬</h2>
+        <div class="skills-list">
+            <span class="skill-badge">기본심폐소생술(CPR) · AED 술기</span>
+            <span class="skill-badge">손위생 · 감염관리 수칙</span>
+            <span class="skill-badge">환자 개인정보 보호</span>
+            <span class="skill-badge">보건 교육 카드뉴스 · 3단 리플릿</span>
+            <span class="skill-badge">AI 교육 영상 기획 · 제작</span>
+            <span class="skill-badge">맞춤법 교정 · 이미지 출처 검증</span>
+            <span class="skill-badge">HTML 웹 포트폴리오 구축</span>
+        </div>
+    </section>
+
+    <!-- 5. 연락처 -->
+    <section id="contact">
+        <h2 class="section-title">연락처</h2>
+        <div class="contact-box">
+            <p>포트폴리오 및 간호 교육 콘텐츠에 대해 궁금한 점이 있다면 아래 이메일로 연락해 주세요.</p>
+            <button type="button" class="contact-btn" onclick="copyEmail()">
+                📧 sua.care@example.com 복사하기
+            </button>
+            <div id="copyMessage" class="copy-notice"></div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <p style="margin-bottom: 0.4rem; font-weight: 600;">이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다.</p>
+        <p>© 2026 조수아 (SUA CARE). All rights reserved. (개인정보 보호를 위해 연락처는 이메일만 표기합니다.)</p>
+    </footer>
+
+    <!-- 인터랙션 스크립트 (상세 보기 아코디언 & 이메일 복사) -->
+    <script>
+        function toggleDetail(panelId, btnElement) {
+            const panel = document.getElementById(panelId);
+            const isOpen = panel.classList.contains('open');
+            
+            if (isOpen) {
+                panel.classList.remove('open');
+                btnElement.textContent = btnElement.textContent.replace('접기', '보기');
+            } else {
+                panel.classList.add('open');
+                btnElement.textContent = btnElement.textContent.replace('보기', '접기');
+            }
+        }
+
+        function copyEmail() {
+            const emailText = "sua.care@example.com";
+            const messageBox = document.getElementById("copyMessage");
+            
+            const tempInput = document.createElement("textarea");
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            messageBox.textContent = "이메일 주소가 클립보드에 복사되었습니다!";
+            setTimeout(() => {
+                messageBox.textContent = "";
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
